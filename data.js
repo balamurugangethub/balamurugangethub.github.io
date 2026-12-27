@@ -29,11 +29,19 @@ window.PORTFOLIO = {
   ],
   projects: [
     {
+      title: "Ad Budget AI Agent",
+      summary: "Decides which ads to fund, where, and for how much. Python does the maths, Gemini makes the plan, and a strict checker sends bad plans back with the exact error. Built in 24 hours for HackerRank Orchestrate: 500 requests answered with 0 failures, all 37 official samples matched, $0 spent.",
+      tags: ["AI"],
+      stack: ["Python", "SQLite", "Gemini API"],
+      year: "Dec 2026",
+      code: "https://github.com/balamurugangethub/ad-budget-allocation-agent"
+    },
+    {
       title: "Retail Sales Data Platform",
       summary: "End-to-end data pipeline on 1M+ retail sales rows: Airflow orchestration, dbt star-schema models with 51 tests, DuckDB/MotherDuck warehouse, automated data-quality checks with quarantine and alerts, and a Flask dashboard with a SQL workbench. Backed by 175+ automated tests.",
       tags: ["Data Engineering", "App"],
       stack: ["Python", "Airflow", "dbt", "DuckDB", "Flask", "Docker", "GitHub Actions"],
-      year: "2026",
+      year: "Oct – Nov 2026",
       live: "https://retail-sales-dashboard-sigma.vercel.app",
       docs: "https://balamurugangethub.github.io/retail-sales-dashboard/",
       code: "https://github.com/balamurugangethub/retail-sales-dashboard"
@@ -43,23 +51,15 @@ window.PORTFOLIO = {
       summary: "Checks whether personal data is really gone after a deletion request. A Python pipeline reads 94 evidence files (databases, logs, PDFs, screenshots), audits 518 requests, and loads a DuckDB warehouse with SQL analyses and data-quality checks. 165 of 254 deletions marked complete still had data left. Built on fictional hackathon data, with 26 automated tests.",
       tags: ["Data Engineering"],
       stack: ["Python", "SQL", "DuckDB", "SQLite", "Data quality", "Gemini API", "GitHub Actions"],
-      year: "2026",
+      year: "Oct 2026",
       code: "https://github.com/balamurugangethub/ghost-data-audit"
-    },
-    {
-      title: "Ad Budget AI Agent",
-      summary: "Decides which ads to fund, where, and for how much. Python does the maths, Gemini makes the plan, and a strict checker sends bad plans back with the exact error. Built in 24 hours for HackerRank Orchestrate: 500 requests answered with 0 failures, all 37 official samples matched, $0 spent.",
-      tags: ["AI"],
-      stack: ["Python", "SQLite", "Gemini API"],
-      year: "2026",
-      code: "https://github.com/balamurugangethub/ad-budget-allocation-agent"
     },
     {
       title: "Macro AI",
       summary: "A learning platform where an AI tutor answers only from the class's own material and links to the exact source. Built by a team of three for the Multimodal AI Hackathon 2026. I led the backend: an 18-table Supabase Postgres database with row-level security, role-based sign-in, server-side quiz grading, search, and the AI tutor function.",
       tags: ["App", "AI"],
       stack: ["PostgreSQL", "Supabase", "SQL", "TypeScript", "React", "Claude API", "Vercel"],
-      year: "2026",
+      year: "Oct 2026",
       live: "https://macro-ai-coral.vercel.app/",
       code: "https://github.com/lalithAdithya03/Pandora-AI",
       devpost: "https://devpost.com/software/macro-ai"
@@ -69,7 +69,7 @@ window.PORTFOLIO = {
       summary: "A voice-first, offline-capable PWA that helps first-time, non-English-speaking rural women use government services (LPG booking, Jan Dhan, welfare schemes) in 11 languages. Gemini-powered answers and speech, on-device privacy, a zero-dependency Node.js server on Cloud Run, CI and 33 automated tests.",
       tags: ["App", "AI"],
       stack: ["JavaScript", "Node.js", "Gemini API", "Web Speech API", "PWA", "Docker", "Cloud Run", "GitHub Actions"],
-      year: "2026",
+      year: "Oct 2026",
       live: "https://sakhi-saathi-567566086238.asia-south1.run.app",
       code: "https://github.com/balamurugangethub/-sakhi-saathi"
     }

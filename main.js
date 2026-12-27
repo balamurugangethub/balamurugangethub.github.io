@@ -30,8 +30,9 @@
 
   const tags = ["All", ...new Set(D.projects.flatMap(p => p.tags))];
   $("#filters").innerHTML = tags.map((t, i) => `<button class="filter" role="tab" aria-selected="${i === 0}" data-tag="${esc(t)}">${esc(t)}</button>`).join("");
-  $("#projects").innerHTML = D.projects.map((p, i) => `
-    <article class="card reveal" data-tags="${esc(p.tags.join("|"))}" style="transition-delay:${(i % 2) * 90}ms">
+  $("#projects").innerHTML = '<i class="spine" aria-hidden="true"><b></b></i>' + D.projects.map(p => `
+    <div class="branch"><svg viewBox="0 0 64 64" preserveAspectRatio="none" aria-hidden="true"><path pathLength="1" d="M64 60C30 60 40 6 0 6"/></svg><i class="node" aria-hidden="true"></i>
+    <article class="card" data-tags="${esc(p.tags.join("|"))}">
       <div class="card-top mono"><span>${esc(p.tags.join(" · "))}</span><span>${esc(p.year || "")}</span></div>
       <h3>${esc(p.title)}</h3>
       <p>${esc(p.summary)}</p>
@@ -42,7 +43,10 @@
         ${p.devpost ? `<a href="${esc(p.devpost)}" target="_blank" rel="noopener">Devpost ↗</a>` : ""}
         ${p.docs ? `<a href="${esc(p.docs)}" target="_blank" rel="noopener">Data catalog ↗</a>` : ""}
       </div>
-    </article>`).join("");
+    </article></div>`).join("");
+  // sides alternate over the visible branches, so filtering keeps the zigzag
+  const zigzag = () => [...document.querySelectorAll(".branch")].filter(b => !b.classList.contains("hide")).forEach((b, i) => { b.classList.toggle("left", i % 2 === 0); b.classList.toggle("first", i === 0); });
+  zigzag();
 
   $("#timeline").innerHTML = D.experience.map(j => `
     <div class="job reveal">
@@ -56,8 +60,9 @@
   $("#filters").addEventListener("click", e => {
     const b = e.target.closest(".filter"); if (!b) return;
     document.querySelectorAll(".filter").forEach(x => x.setAttribute("aria-selected", x === b));
-    document.querySelectorAll(".card").forEach(c =>
-      c.classList.toggle("hide", b.dataset.tag !== "All" && !c.dataset.tags.split("|").includes(b.dataset.tag)));
+    document.querySelectorAll(".branch").forEach(c =>
+      c.classList.toggle("hide", b.dataset.tag !== "All" && !c.querySelector(".card").dataset.tags.split("|").includes(b.dataset.tag)));
+    zigzag(); onScroll();
   });
 
   /* ---------- card spotlight ---------- */
@@ -69,15 +74,18 @@
 
   /* ---------- reveal on scroll ---------- */
   const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add("in"); io.unobserve(e.target); } }), { threshold: .12 });
-  document.querySelectorAll(".reveal").forEach(el => io.observe(el));
+  document.querySelectorAll(".reveal,.branch").forEach(el => io.observe(el));
 
   /* ---------- scroll progress + active nav ---------- */
   const bar = $(".progress");
   const navLinks = [...document.querySelectorAll(".nav nav a")];
+  const tl = $("#projects"), fill = $(".spine b");
   const secs = navLinks.map(a => $(a.getAttribute("href")));
   const onScroll = () => {
     const h = document.documentElement;
     bar.style.transform = `scaleX(${h.scrollTop / (h.scrollHeight - h.clientHeight || 1)})`;
+    const r = tl.getBoundingClientRect();
+    fill.style.transform = `scaleY(${reduce ? 1 : Math.min(1, Math.max(0, (innerHeight * .7 - r.top) / r.height))})`;
     const y = scrollY + innerHeight * .35;
     navLinks.forEach((a, i) => a.classList.toggle("on", secs[i].offsetTop <= y && secs[i].offsetTop + secs[i].offsetHeight > y));
   };
