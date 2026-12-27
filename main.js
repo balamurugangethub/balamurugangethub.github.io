@@ -48,7 +48,7 @@
     <div class="job reveal">
       <div class="mono dim">${esc(j.when)}</div>
       <div><h3>${esc(j.title)}</h3><div class="org mono">${esc(j.org)}</div>
-      <ul>${j.points.map(x => `<li>${esc(x)}</li>`).join("")}</ul></div>
+      <ul>${j.points.map(x => `<li>${esc(x)}</li>`).join("")}</ul>${j.link ? `<div class="card-links"><a href="${esc(j.link.url)}" target="_blank" rel="noopener">${esc(j.link.label)} ↗</a></div>` : ""}</div>
     </div>`).join("");
   $("#links").innerHTML = D.links.map(l => `<a class="btn" href="${esc(l.url)}" target="_blank" rel="noopener">${esc(l.label)} <b>↗</b></a>`).join("");
 
