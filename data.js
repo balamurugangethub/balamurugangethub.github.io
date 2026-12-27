@@ -24,6 +24,7 @@ window.PORTFOLIO = {
   links: [
     { label: "GitHub",   url: "https://github.com/balamurugangethub" },   // TODO
     { label: "LinkedIn", url: "https://www.linkedin.com/in/bala-murugan-a41007374" }, // TODO
+    { label: "YouTube",  url: "https://www.youtube.com/@balavelmurugan-27" },
     { label: "Email",    url: "mailto:bm20061027@gmail.com" }
   ],
   projects: [
