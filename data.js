@@ -39,6 +39,22 @@ window.PORTFOLIO = {
       code: "https://github.com/balamurugangethub/retail-sales-dashboard"
     },
     {
+      title: "Ghost Data Audit",
+      summary: "Checks whether personal data is really gone after a deletion request. A Python pipeline reads 94 evidence files (databases, logs, PDFs, screenshots), audits 518 requests, and loads a DuckDB warehouse with SQL analyses and data-quality checks. 165 of 254 deletions marked complete still had data left. Built on fictional hackathon data, with 26 automated tests.",
+      tags: ["Data Engineering"],
+      stack: ["Python", "SQL", "DuckDB", "SQLite", "Data quality", "Gemini API", "GitHub Actions"],
+      year: "2026",
+      code: "https://github.com/balamurugangethub/ghost-data-audit"
+    },
+    {
+      title: "Ad Budget AI Agent",
+      summary: "Decides which ads to fund, where, and for how much. Python does the maths, Gemini makes the plan, and a strict checker sends bad plans back with the exact error. Built in 24 hours for HackerRank Orchestrate: 500 requests answered with 0 failures, all 37 official samples matched, $0 spent.",
+      tags: ["AI"],
+      stack: ["Python", "SQLite", "Gemini API"],
+      year: "2026",
+      code: "https://github.com/balamurugangethub/ad-budget-allocation-agent"
+    },
+    {
       title: "Sakhi Saathi",
       summary: "A voice-first, offline-capable PWA that helps first-time, non-English-speaking rural women use government services (LPG booking, Jan Dhan, welfare schemes) in 11 languages. Gemini-powered answers and speech, on-device privacy, a zero-dependency Node.js server on Cloud Run, CI and 33 automated tests.",
       tags: ["App", "AI"],
