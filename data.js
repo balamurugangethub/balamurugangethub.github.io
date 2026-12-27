@@ -55,6 +55,16 @@ window.PORTFOLIO = {
       code: "https://github.com/balamurugangethub/ad-budget-allocation-agent"
     },
     {
+      title: "Macro AI",
+      summary: "A learning platform where an AI tutor answers only from the class's own material and links to the exact source. Built by a team of three for the Multimodal AI Hackathon 2026. I led the backend: an 18-table Supabase Postgres database with row-level security, role-based sign-in, server-side quiz grading, search, and the AI tutor function.",
+      tags: ["App", "AI"],
+      stack: ["PostgreSQL", "Supabase", "SQL", "TypeScript", "React", "Claude API", "Vercel"],
+      year: "2026",
+      live: "https://macro-ai-coral.vercel.app/",
+      code: "https://github.com/lalithAdithya03/Pandora-AI",
+      devpost: "https://devpost.com/software/macro-ai"
+    },
+    {
       title: "Sakhi Saathi",
       summary: "A voice-first, offline-capable PWA that helps first-time, non-English-speaking rural women use government services (LPG booking, Jan Dhan, welfare schemes) in 11 languages. Gemini-powered answers and speech, on-device privacy, a zero-dependency Node.js server on Cloud Run, CI and 33 automated tests.",
       tags: ["App", "AI"],
@@ -82,6 +92,13 @@ window.PORTFOLIO = {
       title: "HackerRank Orchestrate, October",
       org: "24-hour hackathon · Built Ghost Data Audit",
       points: ["Built a pipeline that checks 518 deletion requests against 94 evidence files to find personal data that was never really deleted."]
+    },
+    {
+      when: "Oct 2026",
+      title: "Multimodal AI Hackathon 2026",
+      org: "Devpost · Team of three · Built Macro AI",
+      link: { label: "View on Devpost", url: "https://devpost.com/software/macro-ai" },
+      points: ["Led the backend and infrastructure: database design, sign-in and roles, quiz grading, search and the AI tutor function."]
     },
     {
       when: "2026",
