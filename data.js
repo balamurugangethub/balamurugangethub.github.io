@@ -19,7 +19,7 @@ window.PORTFOLIO = {
   stats: [
     { value: "3rd", label: "Year, B.Tech" },
     { value: "IBM", label: "Trained by IBM staff" },
-    { value: "8.17", label: "CGPA (sem 3)" }
+    { value: "8.24", label: "CGPA (sem 4)" }
   ],
   links: [
     { label: "GitHub",   url: "https://github.com/balamurugangethub" },   // TODO
@@ -106,7 +106,7 @@ window.PORTFOLIO = {
       when: "2024 — Present",
       title: "B.Tech, CSE (Data Science – AI)",
       org: "Dr. M.G.R. Educational and Research Institute",
-      points: ["IBM-collaborated curriculum: a dedicated IBM subject each semester, taught by IBM trainers, with hands-on labs and a project every semester.", "Worked with IBM Cloud and IBM Cognos Analytics.", "CGPA 8.17 after semester 3."]
+      points: ["IBM-collaborated curriculum: a dedicated IBM subject each semester, taught by IBM trainers, with hands-on labs and a project every semester.", "Worked with IBM Cloud and IBM Cognos Analytics.", "CGPA 8.24 after semester 4."]
     }
   ],
   skills: {
