@@ -8,7 +8,7 @@ window.PORTFOLIO = {
   location: "Perambur, Chennai",
   timezone: "Asia/Kolkata",
   email: "bm20061027@gmail.com",       // TODO: confirm this is the email you want public
-  resume: "resume.pdf",
+  resume: "resume.pdf?v=2",
   age: "20",
   available: true,
   tagline: "Third-year CSE (Data Science – AI) student building data-driven apps and working towards a career in data engineering. Trained by IBM through my university curriculum.",
