@@ -72,6 +72,18 @@ window.PORTFOLIO = {
       points: ["IBM-collaborated curriculum: a dedicated IBM subject each semester, taught by IBM trainers, with hands-on labs and a project every semester.", "Worked with IBM Cloud and IBM Cognos Analytics.", "CGPA 8.17 after semester 3."]
     },
     {
+      when: "Dec 2026",
+      title: "HackerRank Orchestrate, December",
+      org: "24-hour hackathon · Built Ad Budget AI Agent",
+      points: ["Built an AI agent that plans ad budgets and has every plan checked by strict rules. It answered all 500 requests with 0 failures in my own evaluator, at $0 cost."]
+    },
+    {
+      when: "Oct 2026",
+      title: "HackerRank Orchestrate, October",
+      org: "24-hour hackathon · Built Ghost Data Audit",
+      points: ["Built a pipeline that checks 518 deletion requests against 94 evidence files to find personal data that was never really deleted."]
+    },
+    {
       when: "2026",
       title: "PromptWars × HackArena Hackathon",
       org: "Finished 9th · Built Sakhi Saathi",
