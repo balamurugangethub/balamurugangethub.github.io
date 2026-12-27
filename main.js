@@ -30,9 +30,8 @@
 
   const tags = ["All", ...new Set(D.projects.flatMap(p => p.tags))];
   $("#filters").innerHTML = tags.map((t, i) => `<button class="filter" role="tab" aria-selected="${i === 0}" data-tag="${esc(t)}">${esc(t)}</button>`).join("");
-  $("#projects").innerHTML = '<i class="spine" aria-hidden="true"><b></b></i>' + D.projects.map(p => `
-    <div class="branch"><svg viewBox="0 0 64 64" preserveAspectRatio="none" aria-hidden="true"><path pathLength="1" d="M64 60C30 60 40 6 0 6"/></svg><i class="node" aria-hidden="true"></i>
-    <article class="card" data-tags="${esc(p.tags.join("|"))}">
+  $("#projects").innerHTML = D.projects.map((p, i) => `
+    <article class="card reveal" data-tags="${esc(p.tags.join("|"))}" style="transition-delay:${(i % 2) * 90}ms">
       <div class="card-top mono"><span>${esc(p.tags.join(" · "))}</span><span>${esc(p.year || "")}</span></div>
       <h3>${esc(p.title)}</h3>
       <p>${esc(p.summary)}</p>
@@ -43,11 +42,18 @@
         ${p.devpost ? `<a href="${esc(p.devpost)}" target="_blank" rel="noopener">Devpost ↗</a>` : ""}
         ${p.docs ? `<a href="${esc(p.docs)}" target="_blank" rel="noopener">Data catalog ↗</a>` : ""}
       </div>
-    </article></div>`).join("");
-  // sides alternate over the visible branches, so filtering keeps the zigzag
-  const zigzag = () => [...document.querySelectorAll(".branch")].filter(b => !b.classList.contains("hide")).forEach((b, i) => { b.classList.toggle("left", i % 2 === 0); b.classList.toggle("first", i === 0); });
-  zigzag();
+    </article>`).join("");
 
+  $("#branches").innerHTML = '<i class="spine" aria-hidden="true"><b></b></i>' + D.timeline.map((t, i) => `
+    <div class="branch ${t.type.toLowerCase()}${i % 2 ? "" : " left"}">
+      <svg viewBox="0 0 64 64" preserveAspectRatio="none" aria-hidden="true"><path pathLength="1" d="M64 60C30 60 40 6 0 6"/></svg><i class="node" aria-hidden="true"></i>
+      <article class="stop">
+        <div class="stop-top mono"><span>${esc(t.type)}</span><span>${esc(t.when)}</span></div>
+        <h3>${esc(t.title)}</h3><div class="org mono">${esc(t.sub)}</div>
+        <p>${esc(t.text)}</p>
+        ${t.link ? `<div class="card-links"><a href="${esc(t.link.url)}" target="_blank" rel="noopener">${esc(t.link.label)} ↗</a></div>` : ""}
+      </article>
+    </div>`).join("");
   $("#timeline").innerHTML = D.experience.map(j => `
     <div class="job reveal">
       <div class="mono dim">${esc(j.when)}</div>
@@ -60,9 +66,8 @@
   $("#filters").addEventListener("click", e => {
     const b = e.target.closest(".filter"); if (!b) return;
     document.querySelectorAll(".filter").forEach(x => x.setAttribute("aria-selected", x === b));
-    document.querySelectorAll(".branch").forEach(c =>
-      c.classList.toggle("hide", b.dataset.tag !== "All" && !c.querySelector(".card").dataset.tags.split("|").includes(b.dataset.tag)));
-    zigzag(); onScroll();
+    document.querySelectorAll(".card").forEach(c =>
+      c.classList.toggle("hide", b.dataset.tag !== "All" && !c.dataset.tags.split("|").includes(b.dataset.tag)));
   });
 
   /* ---------- card spotlight ---------- */
@@ -79,7 +84,7 @@
   /* ---------- scroll progress + active nav ---------- */
   const bar = $(".progress");
   const navLinks = [...document.querySelectorAll(".nav nav a")];
-  const tl = $("#projects"), fill = $(".spine b");
+  const tl = $("#branches"), fill = $(".spine b");
   const secs = navLinks.map(a => $(a.getAttribute("href")));
   const onScroll = () => {
     const h = document.documentElement;
@@ -156,7 +161,8 @@
   const cmds = [
     { t: "About", k: "section", run: go("#about") },
     { t: "Projects", k: "section", run: go("#work") },
-    { t: "Experience", k: "section", run: go("#experience") },
+    { t: "Timeline", k: "section", run: go("#journey") },
+    { t: "Education", k: "section", run: go("#experience") },
     { t: "Contact", k: "section", run: go("#contact") },
     ...(D.resume ? [{ t: "Download résumé", k: "file", run: () => open(D.resume) }] : []),
     { t: "Copy email address", k: "action", run: () => navigator.clipboard?.writeText(D.email) },

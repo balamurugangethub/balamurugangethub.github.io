@@ -10,7 +10,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Geist:wght@300..700&family=Geist+Mono:wght@400;500&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="styles.css?v=2">
+<link rel="stylesheet" href="styles.css?v=4">
 </head>
 <body>
 <canvas id="field" aria-hidden="true"></canvas>
@@ -22,7 +22,8 @@
   <nav aria-label="Primary">
     <a href="#about">About</a>
     <a href="#work">Work</a>
-    <a href="#experience">Experience</a>
+    <a href="#journey">Timeline</a>
+    <a href="#experience">Education</a>
     <a href="#contact">Contact</a>
   </nav>
   <button class="kbd-btn" id="open-palette" aria-label="Open command menu">
@@ -57,16 +58,21 @@
   <section id="work" class="section">
     <div class="label mono reveal">02 / Selected work</div>
     <div class="filters reveal" id="filters" role="tablist" aria-label="Filter projects"></div>
-    <div class="tl" id="projects"></div>
+    <div class="grid" id="projects"></div>
+  </section>
+
+  <section id="journey" class="section">
+    <div class="label mono reveal">03 / Timeline</div>
+    <div class="tl" id="branches"></div>
   </section>
 
   <section id="experience" class="section">
-    <div class="label mono reveal">03 / Experience</div>
+    <div class="label mono reveal">04 / Education</div>
     <div class="timeline" id="timeline"></div>
   </section>
 
   <section id="contact" class="section contact">
-    <div class="label mono reveal">04 / Contact</div>
+    <div class="label mono reveal">05 / Contact</div>
     <h2 class="reveal">Let's work<br>together.</h2>
     <a class="mail reveal" id="mail" href="#"></a>
     <div class="links reveal" id="links"></div>
@@ -86,7 +92,7 @@
   </div>
 </div>
 
-<script src="data.js?v=2"></script>
-<script src="main.js?v=2"></script>
+<script src="data.js?v=4"></script>
+<script src="main.js?v=4"></script>
 </body>
 </html>
